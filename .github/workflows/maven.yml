@@ -8,7 +8,7 @@ jobs:
     strategy:
       matrix:
         # test against LTS java versions:
-        java: [ 8, 11 ]
+        java: [ 17, 25 ]
     name: Test with Java ${{ matrix.java }}
     steps:
     - uses: actions/checkout@v2
@@ -28,7 +28,7 @@ jobs:
     - name: Set up JDK
       uses: actions/setup-java@v1
       with:
-        java-version: 8
+        java-version: 25
     - name: Release Maven package
       uses: samuelmeuli/action-maven-publish@201a45a3f311b2ee888f252ba9f4194257545709 #v1.4.0
       with:
