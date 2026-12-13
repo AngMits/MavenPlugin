@@ -9,15 +9,15 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import org.apache.maven.it.VerificationException;
-import org.apache.maven.it.Verifier;
+import org.apache.maven.shared.verifier.Verifier;
+import org.apache.maven.shared.verifier.VerificationException;
 import org.apache.maven.plugin.testing.AbstractMojoTestCase;
 
 public class AcceptanceTestAndVerifyMojoIT
         extends AbstractMojoTestCase {
 
     private static final String PLUGIN = "org.robotframework:robotframework-maven-plugin";
-    private File testDir = getTestFile("src/test/projects/acceptance-and-verify");
+    private final File testDir = getTestFile("src/test/projects/acceptance-and-verify");
     private Verifier verifier;
     private List<String> cliOptions;
 
@@ -25,7 +25,7 @@ public class AcceptanceTestAndVerifyMojoIT
     protected void setUp() throws Exception {
         super.setUp();
         verifier = new Verifier(testDir.getAbsolutePath());
-        cliOptions = new ArrayList<String>();
+        cliOptions = new ArrayList<>();
     }
 
     public void testAcceptanceTestMojos()
@@ -109,8 +109,8 @@ public class AcceptanceTestAndVerifyMojoIT
 		executeGoals(PLUGIN + ":acceptance-test",PLUGIN + ":verify");
 	}
 
-    private void assertFilePresent(String file) {
-        verifier.assertFilePresent(new File(testDir, file).getAbsolutePath());
+    private void assertFilePresent(String file) throws VerificationException {
+        verifier.verifyFilePresent(new File(testDir, file).getAbsolutePath());
     }
 
     private void executeGoals(String... goals) throws VerificationException, IOException {

@@ -61,6 +61,6 @@ public class RobotFrameworkSkipTest {
         robotFrameworkMojo.execute();
 
         PowerMockito.verifyStatic(RobotFramework.class);
-        RobotFramework.run(new String[]{"-x", "TEST-tests.xml", "--xunitskipnoncritical", testsFolder});
+        RobotFramework.run(new String[]{"-x", "TEST-tests.xml", testsFolder});
     }
 }
