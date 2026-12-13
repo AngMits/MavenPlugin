@@ -8,7 +8,7 @@ jobs:
     strategy:
       matrix:
         # test against LTS java versions:
-        java: [ 17, 25 ]
+        java: [ 25 ]
     name: Test with Java ${{ matrix.java }}
     steps:
     - uses: actions/checkout@v2
