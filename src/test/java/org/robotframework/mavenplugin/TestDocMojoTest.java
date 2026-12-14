@@ -2,6 +2,8 @@ package org.robotframework.mavenplugin;
 
 import org.apache.commons.io.FileUtils;
 import org.apache.maven.api.plugin.testing.InjectMojo;
+import org.apache.maven.api.plugin.testing.MojoTest;
+import org.apache.maven.plugin.Mojo;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -11,6 +13,7 @@ import java.nio.charset.Charset;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
+@MojoTest
 public class TestDocMojoTest
         extends AbstractRFMojoTestCase {
 
@@ -28,7 +31,7 @@ public class TestDocMojoTest
             goal = "testdoc",
             pom = "src/test/resources/pom-testdoc-robotfile.xml"
     )
-    public void testTestDocForTxtResource(LibDocMojo mojo)
+    public void testTestDocForTxtResource(Mojo mojo)
             throws Exception {
         executeLibdocWithPom(mojo);
         String txtResourceTestDoc = outputDirectory + "invalid.html";
@@ -40,7 +43,7 @@ public class TestDocMojoTest
             goal = "testdoc",
             pom = "src/test/resources/pom-testdoc-robotfile-title.xml"
     )
-    public void testTestDocForTxtResourceWithTitle(LibDocMojo mojo)
+    public void testTestDocForTxtResourceWithTitle(Mojo mojo)
             throws Exception {
         executeLibdocWithPom(mojo);
         String txtResourceWithTitleTestDoc = outputDirectory + "invalid_login_title.html";
@@ -54,7 +57,7 @@ public class TestDocMojoTest
             goal = "testdoc",
             pom = "src/test/resources/pom-testdoc-robotfile-name.xml"
     )
-    public void testTestDocForTxtResourceWithName(LibDocMojo mojo)
+    public void testTestDocForTxtResourceWithName(Mojo mojo)
             throws Exception {
         executeLibdocWithPom(mojo);
         String txtResourceWithNameTestDoc = outputDirectory + "invalid_login_name.html";
@@ -68,7 +71,7 @@ public class TestDocMojoTest
             goal = "testdoc",
             pom = "src/test/resources/pom-testdoc-robotfile-doc.xml"
     )
-    public void testTestDocForTxtResourceWithDoc(LibDocMojo mojo)
+    public void testTestDocForTxtResourceWithDoc(Mojo mojo)
             throws Exception {
         executeLibdocWithPom(mojo);
         String txtResourceWithDocTestDoc = outputDirectory + "invalid_login_doc.html";

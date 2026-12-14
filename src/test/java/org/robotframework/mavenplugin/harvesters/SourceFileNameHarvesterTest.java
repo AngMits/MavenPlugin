@@ -1,9 +1,7 @@
 package org.robotframework.mavenplugin.harvesters;
 
 import org.apache.commons.io.FileUtils;
-import org.junit.jupiter.api.AfterAll;
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import java.io.File;
 import java.io.IOException;
@@ -15,11 +13,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class SourceFileNameHarvesterTest {
 
-    public static volatile File workingDirectory = new File(new File(System.getProperty("user.dir")),
+    public volatile File workingDirectory = new File(new File(System.getProperty("user.dir")),
             SourceFileNameHarvesterTest.class.getCanonicalName());
 
-    @BeforeAll
-    public static void setup() throws IOException {
+    @BeforeEach
+    public void setup() throws IOException {
         if (workingDirectory.isDirectory()) { 
             FileUtils.deleteDirectory(workingDirectory);
         } else {
@@ -30,8 +28,8 @@ public class SourceFileNameHarvesterTest {
         }
     }
 
-    @AfterAll
-    public static void teardown() throws IOException {
+    @AfterEach
+    public void teardown() throws IOException {
         if (workingDirectory.isDirectory()) {
             FileUtils.deleteDirectory(workingDirectory);
         } else {
