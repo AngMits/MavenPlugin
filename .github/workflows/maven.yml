@@ -16,6 +16,7 @@ jobs:
       uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
       with:
         java-version: ${{ matrix.java }}
+        distribution: oracle-openjdk
     - name: Build with Maven
       run: mvn -B verify --file pom.xml
   release:
@@ -29,6 +30,7 @@ jobs:
       uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
       with:
         java-version: 25
+        distribution: oracle-openjdk
     - name: Release Maven package
       uses: samuelmeuli/action-maven-publish@201a45a3f311b2ee888f252ba9f4194257545709 #v1.4.0
       with:
