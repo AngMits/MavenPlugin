@@ -2,6 +2,7 @@ package org.robotframework.mavenplugin;
 
 import org.apache.maven.api.plugin.testing.InjectMojo;
 import org.apache.maven.api.plugin.testing.MojoTest;
+import org.apache.maven.plugin.Mojo;
 import org.junit.jupiter.api.Test;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
@@ -24,13 +25,13 @@ public class AcceptanceTestMojoTest {
     @Test
     @InjectMojo(
             goal = "acceptance-test",
-            pom = "src/test/resources/unit/acceptance-test/pom.xml"
+            pom = "src/test/resources/pom-success.xml"
     )
-    public void testShouldSucceed(AcceptanceTestMojo mojo)
+    public void testShouldSucceed(Mojo mojo)
             throws Exception {
         mojo.execute();
-        File xunitFile = getTestFile("target/robotframework-reports/TEST-robot-success.xml");
-        assertFalse(xunitFile.exists(), "missing xunit test report " + xunitFile);
+        File xunitFile = getTestFile("TEST-robot-success.xml");
+        assertTrue(xunitFile.exists(), "missing xunit test report " + xunitFile);
 
         Document xunit = parseDocument(xunitFile);
         assertThat(xunit, hasXPath("/testsuite[@errors='0']"));
@@ -41,15 +42,15 @@ public class AcceptanceTestMojoTest {
     @Test
     @InjectMojo(
             goal = "acceptance-test",
-            pom = "src/test/resources/unit/acceptance-test/pom.xml"
+            pom = "src/test/resources/pom-fail.xml"
     )
-    public void testShouldFail(AcceptanceTestMojo mojo)
+    public void testShouldFail(Mojo mojo)
             throws Exception {
         mojo.execute();
 
         // output.xml contains failure
-        File xunitFile = getTestFile("target/robotframework-reports/TEST-robot-fail.xml");
-        assertFalse(xunitFile.exists(), "missing xunit test report " + xunitFile);
+        File xunitFile = getTestFile("TEST-robot-fail.xml");
+        assertTrue(xunitFile.exists(), "missing xunit test report " + xunitFile);
 
         Document xunit = parseDocument(xunitFile);
 
@@ -69,21 +70,20 @@ public class AcceptanceTestMojoTest {
             throws ParserConfigurationException, SAXException, IOException {
         DocumentBuilderFactory documentBuilderFactory = DocumentBuilderFactory.newInstance();
         DocumentBuilder builder = documentBuilderFactory.newDocumentBuilder();
-        Document xunit = builder.parse(xunitFile);
-        return xunit;
+        return builder.parse(xunitFile);
     }
 
     @Test
     @InjectMojo(
             goal = "acceptance-test",
-            pom = "src/test/resources/unit/acceptance-test/pom.xml"
+            pom = "src/test/resources/pom-hsqldb.xml"
     )
-    public void testHsqlShouldPass(AcceptanceTestMojo mojo)
+    public void testHsqlShouldPass(Mojo mojo)
             throws Exception {
         mojo.execute();
 
         File xunitFile = getTestFile("target/robotframework-reports/TEST-robot-hsqldb.xml");
-        assertFalse(xunitFile.exists(), "missing xunit test report " + xunitFile);
+        assertTrue(xunitFile.exists(), "missing xunit test report " + xunitFile);
 
         Document xunit = parseDocument(xunitFile);
         assertThat(xunit, hasXPath("/testsuite[@errors='0']"));
@@ -93,13 +93,13 @@ public class AcceptanceTestMojoTest {
     @Test
     @InjectMojo(
             goal = "acceptance-test",
-            pom = "src/test/resources/unit/acceptance-test/pom.xml"
+            pom = "src/test/resources/pom-error.xml"
     )
-    public void testErrorSuiteNotFound(AcceptanceTestMojo mojo)
+    public void testErrorSuiteNotFound(Mojo mojo)
             throws Exception {
         mojo.execute();
-        File xunitFile = getTestFile("target/robotframework-reports/TEST-nothing-here.xml");
-        assertFalse(xunitFile.exists(), "missing xunit test report " + xunitFile);
+        File xunitFile = getTestFile("TEST-nothing-here.xml");
+        assertTrue(xunitFile.exists(), "missing xunit test report " + xunitFile);
 
         Document xunit = parseDocument(xunitFile);
         assertThat(xunit, hasXPath("/testsuite[@errors='1']"));
