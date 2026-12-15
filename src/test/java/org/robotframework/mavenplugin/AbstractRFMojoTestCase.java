@@ -7,6 +7,7 @@ import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.MojoFailureException;
 import org.junit.jupiter.api.Test;
 
+import java.lang.annotation.Inherited;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
@@ -22,7 +23,7 @@ public abstract class AbstractRFMojoTestCase {
         mojo.execute();
     }
 
-    protected static void deleteDocument(String documentation) throws Exception {
+    protected void deleteDocument(String documentation) throws Exception {
         Path document = Path.of(documentation);
         if (Files.exists(document)) {
             boolean deleted = Files.deleteIfExists(document);
