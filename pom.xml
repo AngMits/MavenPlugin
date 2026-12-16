@@ -263,9 +263,9 @@
 		</dependency>
 
 		<dependency>
-			<groupId>org.apache.maven.shared</groupId>
-			<artifactId>maven-verifier</artifactId>
-			<version>2.0.0</version>
+			<groupId>org.apache.maven.executor</groupId>
+			<artifactId>maven-executor</artifactId>
+			<version>1.0.0</version> <!-- Released 2026-06-15; check https://github.com/apache/maven-executor/releases for newer releases -->
 			<scope>test</scope>
 		</dependency>
 
@@ -316,6 +316,9 @@
 					<environmentVariables>
 						<MAVEN_LIBRARY_VERSION>${project.version}</MAVEN_LIBRARY_VERSION>
 					</environmentVariables>
+					<systemPropertyVariables>
+						<maven.home>${env.MAVEN_HOME}</maven.home>
+					</systemPropertyVariables>
 				</configuration>
 				<executions>
 					<execution>
