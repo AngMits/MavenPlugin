@@ -317,7 +317,7 @@
 						<MAVEN_LIBRARY_VERSION>${project.version}</MAVEN_LIBRARY_VERSION>
 					</environmentVariables>
 					<systemPropertyVariables>
-						<maven.home>${env.MAVEN_HOME}</maven.home>
+						<maven.home>${maven.home}</maven.home>
 					</systemPropertyVariables>
 				</configuration>
 				<executions>

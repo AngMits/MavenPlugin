@@ -153,7 +153,7 @@ public class AcceptanceTestAndVerifyMojoIT {
                 .grabOutputAsString(true)
                 .build();
 
-        Path mavenHome = resolveMavenHome();
+        Path mavenHome = Paths.get(System.getProperty("maven.home"));
         try (ExecutorHelper executor = ExecutorHelper.forMavenInstallation(mavenHome, ExecutorHelper.Mode.AUTO)) {
             ExecutorResult result = executor.execute(request);
 
@@ -203,7 +203,7 @@ public class AcceptanceTestAndVerifyMojoIT {
                 .grabOutputAsString(true)
                 .build();
 
-        Path mavenHome = resolveMavenHome();
+        Path mavenHome = Paths.get(System.getProperty("maven.home"));
         ExecutorResult result;
         try (ExecutorHelper executor = ExecutorHelper.forMavenInstallation(mavenHome, ExecutorHelper.Mode.AUTO)) {
             result = executor.execute(request);
@@ -222,28 +222,6 @@ public class AcceptanceTestAndVerifyMojoIT {
 
         String combinedOutput = stdOut + System.lineSeparator() + stdErr;
         assertThat(combinedOutput, containsString("There are acceptance test failures"));
-    }
-
-    private Path resolveMavenHome() {
-        String prop = System.getProperty("maven.home");
-        if (prop != null && !prop.isBlank()) {
-            return normalizeMavenHome(Paths.get(prop));
-        }
-        String env = System.getenv("MAVEN_HOME");
-        if (env != null && !env.isBlank()) {
-            return normalizeMavenHome(Paths.get(env));
-        }
-        throw new IllegalStateException(
-                "Unable to resolve Maven home: set -Dmaven.home=... or MAVEN_HOME");
-    }
-
-    private Path normalizeMavenHome(Path candidate) {
-        Path normalized = candidate.toAbsolutePath().normalize();
-        Path fileName = normalized.getFileName();
-        if (fileName != null && "bin".equalsIgnoreCase(fileName.toString())) {
-            return normalized.getParent();
-        }
-        return normalized;
     }
 
 }
