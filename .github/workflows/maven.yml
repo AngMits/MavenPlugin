@@ -1,6 +1,14 @@
 name: Java CI
 
-on: [push]
+on:
+  push:
+    branches:
+      - develop
+  pull_request:
+    branches:
+      - develop
+  # Manual trigger to make the workflow to create release.
+  workflow_dispatch: {}
 
 jobs:
   calculate_version:
@@ -61,7 +69,7 @@ jobs:
 
   release:
     needs: [calculate_version, build_and_test]
-    if: github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/')
+    if: github.ref == 'refs/heads/develop' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     name: Release package
     permissions:
@@ -96,5 +104,5 @@ jobs:
             gh release create v${{ needs.calculate_version.outputs.version }} --title "Release ${{ needs.calculate_version.outputs.version }}" --generate-notes
 
       - name: Publish site
-        if: startsWith(github.ref, 'refs/tags/')
+        if: github.event_name == 'workflow_dispatch'
         run: mvn clean site -Dgithub.site.password=${{ secrets.github_site_password }} -Dgithub.site.userName=${{ secrets.github_site_username }}
