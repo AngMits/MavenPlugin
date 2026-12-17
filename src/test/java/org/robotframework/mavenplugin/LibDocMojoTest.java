@@ -24,10 +24,10 @@ public class LibDocMojoTest extends AbstractRFMojoTestCase {
             throws Exception {
         File outputDir = new File(outputDirectory);
         outputDir.mkdirs();
-        super.deleteDocument(htmlResourceLibDoc);
-        super.deleteDocument(javalibLibDoc);
-        super.deleteDocument(mylibLibDoc);
-        super.deleteDocument(mypackageMylibLibDoc);
+        deleteDocument(htmlResourceLibDoc);
+        deleteDocument(javalibLibDoc);
+        deleteDocument(mylibLibDoc);
+        deleteDocument(mypackageMylibLibDoc);
     }
 
     @Test
@@ -48,7 +48,7 @@ public class LibDocMojoTest extends AbstractRFMojoTestCase {
     )
     public void testLibDocForTxtResource(Mojo mojo)
             throws Exception {
-        super.executeLibdocWithPom(mojo);
+        executeLibdocWithPom(mojo);
         assertTrue(new File(htmlResourceLibDoc).exists(), htmlResourceLibDoc + " not found");
 
     }
@@ -60,7 +60,7 @@ public class LibDocMojoTest extends AbstractRFMojoTestCase {
     )
     public void testLibDocForLibraryNamePython(Mojo mojo)
             throws Exception {
-        super.executeLibdocWithPom(mojo);
+        executeLibdocWithPom(mojo);
         assertTrue(new File(mylibLibDoc).exists(), mylibLibDoc + " not found");
     }
 
@@ -71,7 +71,7 @@ public class LibDocMojoTest extends AbstractRFMojoTestCase {
     )
     public void testLibDocForLibraryNamePythonWithPackage(Mojo mojo)
             throws Exception {
-        super.executeLibdocWithPom(mojo);
+        executeLibdocWithPom(mojo);
         assertTrue(new File(mypackageMylibLibDoc).exists(), mypackageMylibLibDoc + " not found");
     }
 
@@ -82,7 +82,7 @@ public class LibDocMojoTest extends AbstractRFMojoTestCase {
     )
     public void testLibDocForLibraryNameJava(Mojo mojo)
             throws Exception {
-        super.executeLibdocWithPom(mojo);
+        executeLibdocWithPom(mojo);
         assertTrue(new File(javalibLibDoc).exists(), javalibLibDoc + " not found");
     }
 }

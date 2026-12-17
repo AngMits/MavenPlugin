@@ -166,7 +166,6 @@
 			<groupId>org.apache.maven</groupId>
 			<artifactId>maven-plugin-api</artifactId>
 			<version>3.10.3</version>
-			<scope>compile</scope>
 		</dependency>
 
 		<dependency>
@@ -302,9 +301,6 @@
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
 				<version>3.7.0</version>
-				<configuration>
-					<argLine>--add-opens java.base/java.lang=ALL-UNNAMED</argLine>
-				</configuration>
 			</plugin>
 			<plugin>
 				<!-- integration tests can be skipped using -DskipITs, or -Darguments="-DskipITs"
